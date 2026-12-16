@@ -51,8 +51,8 @@ PREFIX = /usr/local
 BUILD_DIR = build
 SOURCE_DIR = src
 
-LDLIBS += `pkg-config --libs $(EXTERNALS)`
-CXXFLAGS += `pkg-config --cflags $(EXTERNALS)`
+LDLIBS += $(shell pkg-config --libs $(EXTERNALS))
+CXXFLAGS += $(shell pkg-config --cflags $(EXTERNALS))
 LDLIBS += -ldl -lovclienttascar
 LDFLAGS += -Ltascar/libtascar/build
 
@@ -124,11 +124,11 @@ else
 	ifeq ($(UNAME_S),Darwin)
 		OSFLAG += -D OSX -D DARWIN
 		LDFLAGS += -framework IOKit -framework CoreFoundation
-		CXXFLAGS += -I`brew --prefix libsoundio`/include
-		LDFLAGS += -L`brew --prefix libsoundio`/lib
+		CXXFLAGS += -I$(shell brew --prefix libsoundio)/include
+		LDFLAGS += -L$(shell brew --prefix libsoundio)/lib
 		LDLIBS += -lsoundio
-		LDLIBS += `pkg-config --libs nlohmann_json`
-		CXXFLAGS += `pkg-config --cflags nlohmann_json`
+		LDLIBS += $(shell pkg-config --libs nlohmann_json)
+		CXXFLAGS += $(shell pkg-config --cflags nlohmann_json)
 		ifeq ($(ARCH),arm64)
 			CXXFLAGS += "--target=arm64-apple-darwin"
 		endif
